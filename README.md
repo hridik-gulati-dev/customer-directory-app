@@ -49,7 +49,9 @@ lib/
 - The list screen has real state transitions - initial load, loading more, refreshing, search results, error, cached fallback - and `flutter_bloc` makes each one an explicit, testable event and state instead of a pile of booleans in `setState`.
 - Events are a natural fit for the debounce: a keystroke cancels the previous timer and only the settled query is dispatched to the API.
 - Blocs are plain Dart classes, so the list logic is unit-testable without pumping widgets, and `BlocBuilder` keeps rebuilds scoped to the part of the tree that cares.
-- It is also the state management I use day to day in production Flutter work, alongside BLoC's `Cubit` for simpler screens.
+- `Cubit`, from the same package, covers the two simpler screens (theme and one customer) where a full event stream would be noise.
+
+I have used Flutter BLoC before, so the structure here is one I can walk through in a technical discussion.
 
 ## Getting started
 
